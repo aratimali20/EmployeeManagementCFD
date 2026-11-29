@@ -1,0 +1,131 @@
+﻿@model EmployeeManagementCFD.Models.Designation
+
+@{
+    ViewData["Title"] = "Delete Designation";
+}
+
+<div class="container-fluid py-4">
+
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">
+                <i class="bi bi-trash text-danger me-2"></i>
+                Delete Designation
+            </h2>
+            <p class="text-muted mb-0">Review designation details before deletion</p>
+        </div>
+
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-2"></i>Back to Designations
+        </a>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-xl-7">
+
+            <div class="card border-0 shadow-sm">
+
+                <!-- Card Header -->
+                <div class="card-header bg-danger text-white py-3">
+                    <h5 class="mb-0 fw-semibold">
+                        <i class="bi bi-exclamation-triangle me-2"></i>
+                        Delete Confirmation
+                    </h5>
+                </div>
+
+                <div class="card-body p-4">
+
+                    <!-- Warning Icon -->
+                    <div class="text-center mb-4">
+                        <div class="bg-danger bg-opacity-10 text-danger rounded-circle d-inline-flex align-items-center justify-content-center"
+                             style="width:85px;height:85px;">
+                            <i class="bi bi-trash3 fs-1"></i>
+                        </div>
+
+                        <h4 class="fw-bold mt-3 mb-2">Are you sure?</h4>
+
+                        <p class="text-muted mb-0">
+                            You are about to delete this designation.
+                        </p>
+                    </div>
+
+                    <!-- Warning Alert -->
+                    <div class="alert alert-warning border-0">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                        <strong>Warning:</strong>
+                        Employees assigned to this designation may have their designation cleared, depending on your database relationship configuration.
+                    </div>
+
+                    <hr />
+
+                    <!-- Designation Information -->
+                    <h6 class="fw-bold mb-3">
+                        <i class="bi bi-person-workspace me-2 text-primary"></i>
+                        Designation Information
+                    </h6>
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+                            <div class="bg-light rounded-3 p-3 h-100">
+                                <small class="text-muted d-block mb-2">
+                                    Designation ID
+                                </small>
+
+                                <h5 class="fw-bold mb-0">
+                                    @Model.DesignationId
+                                </h5>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="bg-light rounded-3 p-3 h-100">
+                                <small class="text-muted d-block mb-2">
+                                    Designation Name
+                                </small>
+
+                                <h5 class="fw-bold mb-0">
+                                    @Model.DesignationName
+                                </h5>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <hr class="my-4" />
+
+                    <!-- Delete Form -->
+                    <form asp-action="Delete" method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden"
+                               name="id"
+                               value="@Model.DesignationId" />
+
+                        <div class="d-flex justify-content-end gap-2">
+
+                            <a asp-action="Index"
+                               class="btn btn-light border px-4">
+                                <i class="bi bi-x-circle me-1"></i>
+                                Cancel
+                            </a>
+
+                            <button type="submit"
+                                    class="btn btn-danger px-4">
+                                <i class="bi bi-trash me-1"></i>
+                                Confirm Delete
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>

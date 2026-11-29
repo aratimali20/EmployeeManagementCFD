@@ -1,0 +1,63 @@
+﻿@model IEnumerable<EmployeeManagementCFD.ViewModels.EmployeeJoinViewModel>
+
+@{
+    ViewData["Title"] = "Employee Inner Join Report";
+}
+
+<div class="container mt-4">
+    <div class="mb-4">
+        <h2 class="fw-bold text-primary">Employee Inner Join Report</h2>
+        <p class="text-muted">
+            Employee, Department and Designation details
+        </p>
+    </div>
+
+    <div class="card shadow border-0">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Employee ID</th>
+                            <th>Employee Name</th>
+                            <th>Email</th>
+                            <th>Department</th>
+                            <th>Designation</th>
+                            <th>Salary</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@item.EmployeeId</td>
+                                    <td class="fw-semibold">@item.EmployeeName</td>
+                                    <td>@item.Email</td>
+                                    <td>@item.DepartmentName</td>
+                                    <td>@item.DesignationName</td>
+                                    <td class="text-success fw-bold">
+                                        ₹ @item.Salary.ToString("N2")
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="6" class="text-center text-muted">
+                                    No employee records found.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <a asp-action="Index" class="btn btn-outline-primary">
+                Back to Employees
+            </a>
+        </div>
+    </div>
+</div>

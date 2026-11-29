@@ -1,0 +1,65 @@
+﻿@model IEnumerable<EmployeeManagementCFD.ViewModels.DepartmentSummaryViewModel>
+
+@{
+    ViewData["Title"] = "Department Summary";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="text-primary fw-bold">Department Summary</h2>
+            <p class="text-muted">Employee count and average salary by department</p>
+        </div>
+
+        <a asp-controller="Employee"
+           asp-action="Index"
+           class="btn btn-secondary">
+            Back to Employees
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            Department-wise Employee Report
+        </div>
+
+        <div class="card-body table-responsive">
+
+            <table class="table table-bordered table-hover">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>Department Name</th>
+                        <th>Total Employees</th>
+                        <th>Average Salary</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.DepartmentName</td>
+                                <td>@item.EmployeeCount</td>
+                                <td>₹@item.AverageSalary.ToString("N2")</td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="3" class="text-center text-danger">
+                                No department records found.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+</div>

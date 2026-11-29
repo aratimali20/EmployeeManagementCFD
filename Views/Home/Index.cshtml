@@ -1,0 +1,313 @@
+﻿@model EmployeeManagementCFD.ViewModels.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container-fluid mt-4">
+
+    <!-- Dashboard Header -->
+    <div class="mb-4">
+        <h2 class="fw-bold text-primary">
+            <i class="bi bi-speedometer2 me-2"></i>
+            Dashboard Overview
+        </h2>
+        <p class="text-muted">Employee Management System - Statistics</p>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row g-4">
+
+        <!-- Total Employees -->
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <p class="text-muted mb-2">Total Employees</p>
+                            <h2 class="fw-bold">@Model.TotalEmployees</h2>
+                            <small class="text-primary">All Employees</small>
+                        </div>
+                        <div class="bg-primary bg-opacity-10 rounded-3 p-3">
+                            <i class="bi bi-people-fill fs-2 text-primary"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Active Employees -->
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <p class="text-muted mb-2">Active Employees</p>
+                            <h2 class="fw-bold text-success">@Model.ActiveEmployees</h2>
+                            <small class="text-success">Currently Active</small>
+                        </div>
+                        <div class="bg-success bg-opacity-10 rounded-3 p-3">
+                            <i class="bi bi-person-check-fill fs-2 text-success"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Inactive Employees -->
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <p class="text-muted mb-2">Inactive Employees</p>
+                            <h2 class="fw-bold text-danger">@Model.InactiveEmployees</h2>
+                            <small class="text-danger">Currently Inactive</small>
+                        </div>
+                        <div class="bg-danger bg-opacity-10 rounded-3 p-3">
+                            <i class="bi bi-person-x-fill fs-2 text-danger"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hires This Month -->
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <p class="text-muted mb-2">Hires This Month</p>
+                            <h2 class="fw-bold text-info">@Model.HiresThisMonth</h2>
+                            <small class="text-info">New Employees</small>
+                        </div>
+                        <div class="bg-info bg-opacity-10 rounded-3 p-3">
+                            <i class="bi bi-person-plus-fill fs-2 text-info"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Departments -->
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <p class="text-muted mb-2">Total Departments</p>
+                            <h2 class="fw-bold text-info">@Model.TotalDepartments</h2>
+                            <small class="text-info">Departments</small>
+                        </div>
+                        <div class="bg-info bg-opacity-10 rounded-3 p-3">
+                            <i class="bi bi-building fs-2 text-info"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Designations -->
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <p class="text-muted mb-2">Total Designations</p>
+                            <h2 class="fw-bold text-warning">@Model.TotalDesignations</h2>
+                            <small class="text-warning">Job Positions</small>
+                        </div>
+                        <div class="bg-warning bg-opacity-10 rounded-3 p-3">
+                            <i class="bi bi-person-badge-fill fs-2 text-warning"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Average Salary -->
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <p class="text-muted mb-2">Average Salary</p>
+                            <h2 class="fw-bold text-success">
+                                ₹@Model.AverageSalary.ToString("N2")
+                            </h2>
+                            <small class="text-success">Employee Average</small>
+                        </div>
+                        <div class="bg-success bg-opacity-10 rounded-3 p-3">
+                            <i class="bi bi-currency-rupee fs-2 text-success"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Department-wise Employee Summary -->
+    <div class="card border-0 shadow-sm rounded-4 mt-4">
+
+        <div class="card-header bg-white border-0 p-4">
+            <h5 class="fw-bold mb-1">
+                <i class="bi bi-diagram-3 text-primary me-2"></i>
+                Department-wise Employee Summary
+            </h5>
+            <p class="text-muted mb-0">
+                Number of employees in each department
+            </p>
+        </div>
+
+        <div class="card-body p-4">
+
+            @if (Model.DepartmentSummary != null &&
+                 Model.DepartmentSummary.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Department Name</th>
+                                <th class="text-center">Employee Count</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var department in Model.DepartmentSummary)
+                            {
+                                <tr>
+                                    <td class="fw-semibold">
+                                        <i class="bi bi-building text-primary me-2"></i>
+                                        @department.DepartmentName
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="badge bg-primary rounded-pill px-3 py-2">
+                                            @department.EmployeeCount
+                                        </span>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-4">
+                    <i class="bi bi-inbox fs-1 text-muted"></i>
+                    <p class="text-muted mt-2 mb-0">
+                        No department records found.
+                    </p>
+                </div>
+            }
+
+        </div>
+    </div>
+
+    <!-- Project Management and Assignments -->
+    <div class="row g-4 mt-2">
+
+        <!-- Project Management -->
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 rounded-4 h-100">
+                <div class="card-body p-4">
+                    <i class="bi bi-kanban fs-1 text-primary"></i>
+
+                    <h5 class="fw-bold mt-3">Project Management</h5>
+
+                    <p class="text-muted">
+                        Create, edit, view and manage company projects.
+                    </p>
+
+                    <a asp-controller="Project"
+                       asp-action="Index"
+                       class="btn btn-primary">
+                        <i class="bi bi-arrow-right-circle me-1"></i>
+                        Manage Projects
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Employee Project Assignment -->
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 rounded-4 h-100">
+                <div class="card-body p-4">
+                    <i class="bi bi-diagram-3 fs-1 text-success"></i>
+
+                    <h5 class="fw-bold mt-3">Employee Project Assignment</h5>
+
+                    <p class="text-muted">
+                        Assign employees to projects and manage assignments.
+                    </p>
+
+                    <a asp-controller="EmployeeProject"
+                       asp-action="Index"
+                       class="btn btn-success">
+                        View Assignments
+                    </a>
+
+                    <a asp-controller="EmployeeProject"
+                       asp-action="Create"
+                       class="btn btn-outline-success">
+                        Assign Project
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="card border-0 shadow-sm rounded-4 mt-4 mb-4">
+        <div class="card-body p-4">
+
+            <h5 class="fw-bold mb-3">
+                <i class="bi bi-lightning-charge-fill text-warning me-2"></i>
+                Quick Actions
+            </h5>
+
+            <div class="d-flex flex-wrap gap-2">
+
+                <a asp-controller="Employee"
+                   asp-action="Create"
+                   class="btn btn-primary">
+                    <i class="bi bi-person-plus me-1"></i>
+                    Add Employee
+                </a>
+
+                <a asp-controller="Department"
+                   asp-action="Create"
+                   class="btn btn-success">
+                    <i class="bi bi-building-add me-1"></i>
+                    Add Department
+                </a>
+
+                <a asp-controller="Designation"
+                   asp-action="Create"
+                   class="btn btn-warning">
+                    <i class="bi bi-person-badge me-1"></i>
+                    Add Designation
+                </a>
+
+                <a asp-controller="Employee"
+                   asp-action="Index"
+                   class="btn btn-outline-primary">
+                    <i class="bi bi-people me-1"></i>
+                    View Employees
+                </a>
+
+                <a asp-controller="Employee"
+                   asp-action="EmployeeSearchReport"
+                   class="btn btn-primary">
+                    <i class="bi bi-file-earmark-bar-graph me-1"></i>
+                    Employee Search Report
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+</div>

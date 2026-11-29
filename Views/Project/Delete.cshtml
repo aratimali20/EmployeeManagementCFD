@@ -1,0 +1,40 @@
+﻿@model EmployeeManagementCFD.Models.Project
+
+@{
+    ViewData["Title"] = "Delete Project";
+}
+
+<div class="container py-4">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-danger text-white">
+            <h4 class="mb-0">Delete Project</h4>
+        </div>
+
+        <div class="card-body">
+            <div class="alert alert-warning">
+                Are you sure you want to delete this project?
+                Its employee assignments will also be deleted.
+            </div>
+
+            <h5>@Model.ProjectName</h5>
+            <p>@Model.Description</p>
+
+            <p>
+                <strong>Start Date:</strong>
+                @Model.StartDate.ToString("dd-MMM-yyyy")
+            </p>
+
+            <form asp-action="Delete" method="post">
+                <input type="hidden" name="id" value="@Model.ProjectId" />
+
+                <button type="submit" class="btn btn-danger">
+                    Yes, Delete
+                </button>
+
+                <a asp-action="Index" class="btn btn-secondary">
+                    Cancel
+                </a>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,69 @@
+﻿@model IEnumerable<EmployeeManagementCFD.Models.Employee>
+
+@{
+    ViewData["Title"] = "Top 5 Highest Paid Employees";
+}
+
+<div class="container mt-4">
+
+    <h2 class="text-primary fw-bold mb-2">
+        Top 5 Highest-Paid Employees
+    </h2>
+
+    <p class="text-muted">
+        Employees ranked by salary, including ties.
+    </p>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            Top Salary Report
+        </div>
+
+        <div class="card-body table-responsive">
+            <table class="table table-bordered table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Employee ID</th>
+                        <th>Employee Name</th>
+                        <th>Email</th>
+                        <th>Salary</th>
+                        <th>Department</th>
+                        <th>Designation</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.EmployeeId</td>
+                                <td>@item.EmployeeName</td>
+                                <td>@item.Email</td>
+                                <td>₹@item.Salary.ToString("N2")</td>
+                                <td>@(item.Department?.DepartmentName ?? "N/A")</td>
+                                <td>@(item.Designation?.DesignationName ?? "Not Assigned")</td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center text-danger">
+                                No employee records found.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <a asp-controller="Employee"
+       asp-action="Index"
+       class="btn btn-secondary mt-3">
+        Back to Employees
+    </a>
+
+</div>

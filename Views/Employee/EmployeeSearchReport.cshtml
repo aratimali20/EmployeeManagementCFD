@@ -1,0 +1,236 @@
+﻿@model EmployeeManagementCFD.ViewModels.EmployeeSearchReportViewModel
+
+@{
+    ViewData["Title"] = "Employee Search Report";
+}
+
+<div class="container-fluid mt-4">
+
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold text-primary">
+                <i class="bi bi-search"></i> Employee Search Report
+            </h2>
+            <p class="text-muted mb-0">
+                Search employees using multiple filters and export reports.
+            </p>
+        </div>
+
+        <a asp-controller="Employee"
+           asp-action="Index"
+           class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Back to Employees
+        </a>
+    </div>
+
+    <!-- Search Filters -->
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-primary text-white py-3">
+            <h5 class="mb-0">
+                <i class="bi bi-funnel"></i> Search Filters
+            </h5>
+        </div>
+
+        <div class="card-body">
+            <form asp-action="EmployeeSearchReport" method="get">
+
+                <div asp-validation-summary="All"
+                     class="text-danger mb-3">
+                </div>
+
+                <div class="row g-3">
+
+                    <!-- Employee Name / Email -->
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">
+                            Employee Name / Email
+                        </label>
+                        <input type="text"
+                               name="searchString"
+                               value="@Model.SearchString"
+                               class="form-control"
+                               placeholder="Enter name or email" />
+                    </div>
+
+                    <!-- Department -->
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">
+                            Department
+                        </label>
+                        <select asp-for="DepartmentId"
+                                asp-items="Model.Departments"
+                                class="form-select">
+                            <option value="">All Departments</option>
+                        </select>
+                    </div>
+
+                    <!-- Designation -->
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">
+                            Designation
+                        </label>
+                        <select asp-for="DesignationId"
+                                asp-items="Model.Designations"
+                                class="form-select">
+                            <option value="">All Designations</option>
+                        </select>
+                    </div>
+
+                    <!-- Minimum Salary -->
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">
+                            Minimum Salary
+                        </label>
+                        <input type="number"
+                               name="minSalary"
+                               value="@Model.MinSalary"
+                               class="form-control"
+                               min="0"
+                               step="0.01"
+                               placeholder="Minimum salary" />
+                    </div>
+
+                    <!-- Maximum Salary -->
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">
+                            Maximum Salary
+                        </label>
+                        <input type="number"
+                               name="maxSalary"
+                               value="@Model.MaxSalary"
+                               class="form-control"
+                               min="0"
+                               step="0.01"
+                               placeholder="Maximum salary" />
+                    </div>
+
+                    <!-- From Date -->
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">
+                            Joining Date From
+                        </label>
+                        <input type="date"
+                               name="fromDate"
+                               value="@Model.FromDate?.ToString("yyyy-MM-dd")"
+                               class="form-control" />
+                    </div>
+
+                    <!-- To Date -->
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">
+                            Joining Date To
+                        </label>
+                        <input type="date"
+                               name="toDate"
+                               value="@Model.ToDate?.ToString("yyyy-MM-dd")"
+                               class="form-control" />
+                    </div>
+
+                </div>
+
+                <!-- Buttons -->
+                <div class="mt-4 d-flex flex-wrap gap-2">
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-search"></i> Search
+                    </button>
+
+                    <a asp-action="EmployeeSearchReport"
+                       class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-counterclockwise"></i> Reset
+                    </a>
+
+                    <a asp-action="ExportEmployeeReportCsv"
+                       asp-route-searchString="@Model.SearchString"
+                       asp-route-departmentId="@Model.DepartmentId"
+                       asp-route-designationId="@Model.DesignationId"
+                       asp-route-minSalary="@Model.MinSalary"
+                       asp-route-maxSalary="@Model.MaxSalary"
+                       asp-route-fromDate="@Model.FromDate?.ToString("yyyy-MM-dd")"
+                       asp-route-toDate="@Model.ToDate?.ToString("yyyy-MM-dd")"
+                       class="btn btn-success">
+                        <i class="bi bi-file-earmark-excel"></i> Export CSV
+                    </a>
+
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- Search Results -->
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-light py-3 d-flex justify-content-between align-items-center">
+            <h5 class="mb-0 fw-bold">
+                <i class="bi bi-table"></i> Employee Records
+            </h5>
+
+            <span class="badge bg-primary fs-6">
+                Total Records: @Model.Employees.Count
+            </span>
+        </div>
+
+        <div class="card-body">
+
+            @if (Model.Employees.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover table-bordered align-middle">
+
+                        <thead class="table-primary">
+                            <tr>
+                                <th>Employee ID</th>
+                                <th>Employee Name</th>
+                                <th>Email</th>
+                                <th>Salary</th>
+                                <th>Department</th>
+                                <th>Designation</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var employee in Model.Employees)
+                            {
+                                <tr>
+                                    <td>@employee.EmployeeId</td>
+                                    <td class="fw-semibold">
+                                        @employee.EmployeeName
+                                    </td>
+                                    <td>@employee.Email</td>
+                                    <td class="text-success fw-semibold">
+                                        @employee.Salary.ToString("C2")
+                                    </td>
+                                    <td>
+                                        @employee.DepartmentName
+                                    </td>
+                                    <td>
+                                        @employee.DesignationName
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-5">
+                    <i class="bi bi-people display-3 text-muted"></i>
+
+                    <h5 class="mt-3 text-muted">
+                        No Employees Found
+                    </h5>
+
+                    <p class="text-muted mb-0">
+                        Try changing your search filters.
+                    </p>
+                </div>
+            }
+
+        </div>
+    </div>
+
+</div>

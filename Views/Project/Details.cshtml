@@ -1,0 +1,39 @@
+﻿@model EmployeeManagementCFD.Models.Project
+
+@{
+    ViewData["Title"] = "Project Details";
+}
+
+<div class="container py-4">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-info text-white">
+            <h4 class="mb-0">Project Details</h4>
+        </div>
+
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">Project ID</dt>
+                <dd class="col-sm-9">@Model.ProjectId</dd>
+
+                <dt class="col-sm-3">Project Name</dt>
+                <dd class="col-sm-9">@Model.ProjectName</dd>
+
+                <dt class="col-sm-3">Description</dt>
+                <dd class="col-sm-9">@Model.Description</dd>
+
+                <dt class="col-sm-3">Start Date</dt>
+                <dd class="col-sm-9">@Model.StartDate.ToString("dd-MMM-yyyy")</dd>
+
+                <dt class="col-sm-3">End Date</dt>
+                <dd class="col-sm-9">
+                    @(Model.EndDate?.ToString("dd-MMM-yyyy") ?? "Not Set")
+                </dd>
+            </dl>
+
+            <a asp-action="Edit" asp-route-id="@Model.ProjectId"
+               class="btn btn-warning">Edit</a>
+
+            <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,263 @@
+﻿@model IEnumerable<EmployeeManagementCFD.Models.Employee>
+
+@{
+    ViewData["Title"] = "Employee Management";
+}
+
+<div class="container-fluid mt-4">
+
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold text-primary">
+                <i class="bi bi-people-fill me-2"></i>
+                Employee Management
+            </h2>
+            <p class="text-muted">Manage and search employee information</p>
+        </div>
+
+        <a asp-controller="Employee"
+           asp-action="Create"
+           class="btn btn-success">
+            <i class="bi bi-person-plus me-2"></i>
+            Add Employee
+        </a>
+    </div>
+
+    <!-- Search Form -->
+    <div class="card shadow-sm mb-4 border-0">
+        <div class="card-body">
+            <form asp-controller="Employee"
+                  asp-action="Index"
+                  method="get"
+                  class="row g-2">
+
+                <input type="hidden" name="sortOrder" value="@ViewBag.CurrentSort" />
+
+                <div class="col-md-8">
+                    <input type="text"
+                           name="searchString"
+                           value="@ViewBag.CurrentFilter"
+                           class="form-control"
+                           placeholder="Search by employee name or email..." />
+                </div>
+
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-search me-1"></i> Search
+                    </button>
+                </div>
+
+                <div class="col-md-2">
+                    <a asp-controller="Employee"
+                       asp-action="Index"
+                       class="btn btn-secondary w-100">
+                        <i class="bi bi-arrow-counterclockwise me-1"></i> Reset
+                    </a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- Employee Table -->
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">
+                <i class="bi bi-list-ul me-2"></i>
+                Employee List
+            </h5>
+
+            <span>Total Records: @ViewBag.TotalRecords</span>
+        </div>
+
+        <div class="card-body table-responsive">
+
+            <table class="table table-bordered table-hover align-middle">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>Id</th>
+
+                        <th>
+                            <a asp-action="Index"
+                               asp-route-searchString="@ViewBag.CurrentFilter"
+                               asp-route-sortOrder="@ViewBag.NameSortParm"
+                               class="text-white text-decoration-none">
+                                Employee Name ↕
+                            </a>
+                        </th>
+
+                        <th>Email</th>
+
+                        <th>
+                            <a asp-action="Index"
+                               asp-route-searchString="@ViewBag.CurrentFilter"
+                               asp-route-sortOrder="@ViewBag.SalarySortParm"
+                               class="text-white text-decoration-none">
+                                Salary ↕
+                            </a>
+                        </th>
+
+                        <th>
+                            <a asp-action="Index"
+                               asp-route-searchString="@ViewBag.CurrentFilter"
+                               asp-route-sortOrder="@ViewBag.DateSortParm"
+                               class="text-white text-decoration-none">
+                                Joining Date ↕
+                            </a>
+                        </th>
+
+                        <th>Department</th>
+                        <th>Designation</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th style="min-width:210px;">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @if (Model != null && Model.Any())
+                    {
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.EmployeeId</td>
+
+                                <td class="fw-semibold">
+                                    @item.EmployeeName
+                                </td>
+
+                                <td>@item.Email</td>
+
+                                <td>
+                                    ₹@item.Salary.ToString("N2")
+                                </td>
+
+                                <td>
+                                    @item.JoiningDate.ToString("dd-MM-yyyy")
+                                </td>
+
+                                <td>
+                                    @(item.Department?.DepartmentName ?? "N/A")
+                                </td>
+
+                                <td>
+                                    @(item.Designation?.DesignationName ?? "N/A")
+                                </td>
+
+                                <!-- Role -->
+                                <td>
+                                    @if (item.Role == "Admin")
+                                    {
+                                        <span class="badge bg-primary px-3 py-2">
+                                            <i class="bi bi-shield-lock me-1"></i>
+                                            Admin
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-info text-dark px-3 py-2">
+                                            <i class="bi bi-person me-1"></i>
+                                            User
+                                        </span>
+                                    }
+                                </td>
+
+                                <!-- Status -->
+                                <td>
+                                    @if (item.IsActive)
+                                    {
+                                        <span class="badge bg-success">
+                                            Active
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger">
+                                            Inactive
+                                        </span>
+                                    }
+                                </td>
+
+                                <!-- Actions -->
+                                <td>
+                                    <div class="d-flex gap-1">
+
+                                        <a asp-action="Details"
+                                           asp-route-id="@item.EmployeeId"
+                                           class="btn btn-info btn-sm"
+                                           title="Details">
+                                            <i class="bi bi-eye"></i>
+                                        </a>
+
+                                        <a asp-action="Edit"
+                                           asp-route-id="@item.EmployeeId"
+                                           class="btn btn-warning btn-sm"
+                                           title="Edit">
+                                            <i class="bi bi-pencil-square"></i>
+                                        </a>
+
+                                        <a asp-action="Delete"
+                                           asp-route-id="@item.EmployeeId"
+                                           class="btn btn-danger btn-sm"
+                                           title="Delete">
+                                            <i class="bi bi-trash"></i>
+                                        </a>
+
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="10"
+                                class="text-center text-danger py-4">
+                                <i class="bi bi-exclamation-circle me-2"></i>
+                                No employees found.
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+            <!-- Pagination -->
+            <div class="d-flex justify-content-between align-items-center mt-3">
+
+                <div>
+                    <span class="text-muted">
+                        Page @ViewBag.PageNumber of @ViewBag.TotalPages
+                    </span>
+                </div>
+
+                <div class="d-flex gap-2">
+
+                    <a asp-action="Index"
+                       asp-route-pageNumber="@(ViewBag.PageNumber - 1)"
+                       asp-route-searchString="@ViewBag.CurrentFilter"
+                       asp-route-sortOrder="@ViewBag.CurrentSort"
+                       class="btn btn-outline-primary btn-sm @(ViewBag.PageNumber <= 1 ? "disabled" : "")">
+                        Previous
+                    </a>
+
+                    <a asp-action="Index"
+                       asp-route-pageNumber="@(ViewBag.PageNumber + 1)"
+                       asp-route-searchString="@ViewBag.CurrentFilter"
+                       asp-route-sortOrder="@ViewBag.CurrentSort"
+                       class="btn btn-outline-primary btn-sm @(ViewBag.PageNumber >= ViewBag.TotalPages ? "disabled" : "")">
+                        Next
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,62 @@
+﻿@model IEnumerable<EmployeeManagementCFD.ViewModels.DepartmentSalaryViewModel>
+
+@{
+    ViewData["Title"] = "Department Salary Summary";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold text-primary">Department Salary Summary</h2>
+            <p class="text-muted">Department-wise employee salary analysis</p>
+        </div>
+        <a asp-action="Index" class="btn btn-outline-primary">
+            Back to Employees
+        </a>
+    </div>
+
+    <div class="card shadow border-0">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover table-bordered align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Department</th>
+                            <th>Employee Count</th>
+                            <th>Minimum Salary</th>
+                            <th>Maximum Salary</th>
+                            <th>Average Salary</th>
+                            <th>Total Salary</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td class="fw-semibold">@item.DepartmentName</td>
+                                    <td>@item.EmployeeCount</td>
+                                    <td>₹ @item.MinimumSalary.ToString("N2")</td>
+                                    <td>₹ @item.MaximumSalary.ToString("N2")</td>
+                                    <td>₹ @item.AverageSalary.ToString("N2")</td>
+                                    <td class="fw-bold text-success">
+                                        ₹ @item.TotalSalary.ToString("N2")
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="6" class="text-center text-muted">
+                                    No department salary records found.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

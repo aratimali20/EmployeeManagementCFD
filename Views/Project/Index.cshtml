@@ -1,0 +1,73 @@
+﻿@model IEnumerable<EmployeeManagementCFD.Models.Project>
+
+@{
+    ViewData["Title"] = "Projects";
+}
+
+<div class="container-fluid py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold">Project Management</h2>
+            <p class="text-muted">Manage all company projects</p>
+        </div>
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> Add New Project
+        </a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body table-responsive">
+            <table class="table table-hover table-bordered align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Project ID</th>
+                        <th>Project Name</th>
+                        <th>Description</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Any())
+                    {
+                        @foreach (var project in Model)
+                        {
+                            <tr>
+                                <td>@project.ProjectId</td>
+                                <td>@project.ProjectName</td>
+                                <td>@project.Description</td>
+                                <td>@project.StartDate.ToString("dd-MMM-yyyy")</td>
+                                <td>@project.EndDate?.ToString("dd-MMM-yyyy")</td>
+                                <td>
+                                    <a asp-action="Details" asp-route-id="@project.ProjectId"
+                                       class="btn btn-info btn-sm">Details</a>
+                                    <a asp-action="Edit" asp-route-id="@project.ProjectId"
+                                       class="btn btn-warning btn-sm">Edit</a>
+                                    <a asp-action="Delete" asp-route-id="@project.ProjectId"
+                                       class="btn btn-danger btn-sm">Delete</a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center py-4">
+                                No projects found.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
